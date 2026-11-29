@@ -1,6 +1,7 @@
 const ROWS = 6;
 const COLS = 3;
 
+// board[row][col] holds null (empty), "red", or "yellow"
 let board = [];
 let currentPlayer = "red";
 let gameOver = false;
@@ -12,10 +13,12 @@ const restartButton = document.getElementById("Rst-btn");
 function dropDisc(col) {
   if (gameOver) return;
 
+  // Start at the bottom row and move up to find the lowest empty slot
   for (let r = ROWS - 1; r >= 0; r--) {
     if (board[r][col] === null) {
       board[r][col] = currentPlayer;
 
+      // Find the matching circle on the page using its data-row and data-col labels
       const cell = document.querySelector(
         `.cell[data-row="${r}"][data-col="${col}"]`
       );
@@ -50,11 +53,13 @@ function dropDisc(col) {
   }
 }
 
+// Checks 3 cells in a line from a starting spot, stepping by rowChange/colChange
 function checkLine(startRow, startCol, rowChange, colChange, player) {
   for (let i = 0; i < 3; i++) {
     const r = startRow + i * rowChange;
     const c = startCol + i * colChange;
 
+    // Off the board: this line doesn't count (also avoids reading board[-1])
     if (r < 0 || r >= ROWS || c < 0 || c >= COLS) {
       return false;
     }
@@ -65,6 +70,7 @@ function checkLine(startRow, startCol, rowChange, colChange, player) {
   return true;
 }
 
+// Tries every cell as a starting point, in all four directions
 function checkWin(player) {
   const directions = [
     [0, 1],   // across
@@ -95,6 +101,7 @@ function isBoardFull() {
   return true;
 }
 
+// Also used by the Restart button, so it resets everything
 function createBoard() {
   // Reset the game state
   board = [];
@@ -133,6 +140,7 @@ function createBoard() {
   }
 }
 
+// No brackets after createBoard: we pass the function itself, not run it now
 restartButton.addEventListener("click", createBoard);
 
 createBoard();
