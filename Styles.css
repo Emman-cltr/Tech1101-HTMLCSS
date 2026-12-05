@@ -42,3 +42,24 @@ button:hover {
     background: #1f4fa8;
 }
 
+.num-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+}
+
+#receipt {
+    font-family: "Courier New", monospace;
+    white-space: pre-wrap;
+}
+
+#receipt table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#receipt th, #receipt td {
+    text-align: left;
+    padding: 4px;
+    border-bottom: 1px solid #ddd;
+}
